@@ -6,10 +6,45 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cursorCompanion = document.querySelector(".cursor-companion");
   const closingScene = document.querySelector(".closing-scene");
+  const messageForm = document.querySelector(".message-form");
   const messageFormStatus = document.querySelector(".message-form-status");
 
-  if (messageFormStatus && new URLSearchParams(window.location.search).get("message") === "sent") {
-    messageFormStatus.textContent = "Thank you for your message. It has been sent.";
+  if (messageForm && messageFormStatus) {
+    const submitButton = messageForm.querySelector(".message-form-submit");
+
+    messageForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!messageForm.reportValidity()) return;
+
+      submitButton.disabled = true;
+      messageFormStatus.textContent = "Sending your message…";
+      messageFormStatus.classList.remove("is-error");
+
+      try {
+        const response = await fetch(messageForm.dataset.ajaxAction, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(Object.fromEntries(new FormData(messageForm).entries()))
+        });
+        const result = await response.json();
+
+        if (!response.ok || String(result.success).toLowerCase() !== "true") {
+          throw new Error(result.message || "The message service could not accept your message.");
+        }
+
+        messageForm.reset();
+        messageFormStatus.textContent = "Message sent. Thank you for reaching out!";
+      } catch (error) {
+        console.error("Farewell message submission failed:", error);
+        messageFormStatus.textContent = "Your message couldn’t be sent right now. It’s still here—please try again shortly.";
+        messageFormStatus.classList.add("is-error");
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
   }
 
   const closeMenu = () => {
