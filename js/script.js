@@ -50,7 +50,7 @@
     });
 
     window.addEventListener("message", (event) => {
-      const isAppsScriptResponse = /^https:\/\/(?:[^/]+\.)?script\.googleusercontent\.com$/.test(event.origin);
+      const isAppsScriptResponse = /^https:\/\/(?:[^/]+\.)?script\.googleusercontent\.com$|^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/i.test(event.origin);
       if (
         (event.source !== messageSubmitFrame.contentWindow && !isAppsScriptResponse)
         || !submissionPending
