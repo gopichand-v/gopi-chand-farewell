@@ -34,7 +34,7 @@ The supplied farewell message is included in full in the “My final words” se
 
 ### Message form and email delivery
 
-The final “Leave me a message” form uses FormSubmit’s configured recipient token in `index.html`. It submits through a regular HTML form targeted at a hidden frame to avoid cross-origin AJAX issues, then clears only after FormSubmit redirects back with confirmation. If no confirmation arrives within 15 seconds, it retains the visitor’s text and asks them to check their inbox before retrying. FormSubmit processes each submission; do not use the form to collect sensitive information. Confirm the activation email sent by FormSubmit to the recipient address before expecting message delivery.
+The final “Leave me a message” form uses FormSubmit’s configured recipient token in `index.html`. It submits as a regular HTML form and returns to the same page with a confirmation message after FormSubmit redirects. FormSubmit processes each submission; do not use the form to collect sensitive information. Confirm the activation email sent by FormSubmit to the recipient address before expecting message delivery.
 
 ### Other edits
 
