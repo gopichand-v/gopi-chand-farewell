@@ -8,48 +8,51 @@
   const closingScene = document.querySelector(".closing-scene");
   const messageForm = document.querySelector(".message-form");
   const messageFormStatus = document.querySelector(".message-form-status");
+  const messageSubmitFrame = document.querySelector("#message-submit-frame");
 
-  if (messageForm && messageFormStatus) {
+  if (messageForm && messageFormStatus && messageSubmitFrame) {
     const submitButton = messageForm.querySelector(".message-form-submit");
+    let submissionPending = false;
+    let submissionTimeout;
 
-    messageForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!messageForm.reportValidity()) return;
-
-      const controller = new AbortController();
-      const requestTimeout = window.setTimeout(() => controller.abort(), 12000);
+    messageForm.addEventListener("submit", () => {
+      submissionPending = true;
+      window.clearTimeout(submissionTimeout);
       submitButton.disabled = true;
       messageFormStatus.textContent = "Sending your message…";
       messageFormStatus.classList.remove("is-error");
-
-      try {
-        const response = await fetch(messageForm.dataset.ajaxAction, {
-          method: "POST",
-          signal: controller.signal,
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify(Object.fromEntries(new FormData(messageForm).entries()))
-        });
-        const result = await response.json();
-
-        if (!response.ok || String(result.success).toLowerCase() !== "true") {
-          throw new Error(result.message || "The message service could not accept your message.");
-        }
-
-        messageForm.reset();
-        messageFormStatus.textContent = "Message sent. Thank you for reaching out!";
-      } catch (error) {
-        console.error("Farewell message submission failed:", error);
-        messageFormStatus.textContent = controller.signal.aborted
-          ? "The message service didn’t respond in time. Your message is still here—please try again later."
-          : "Your message couldn’t be sent right now. It’s still here—please try again shortly.";
-        messageFormStatus.classList.add("is-error");
-      } finally {
-        window.clearTimeout(requestTimeout);
+      submissionTimeout = window.setTimeout(() => {
+        if (!submissionPending) return;
+        submissionPending = false;
         submitButton.disabled = false;
+        messageFormStatus.textContent = "No confirmation came back. Check your inbox before retrying; your message is still here.";
+        messageFormStatus.classList.add("is-error");
+      }, 15000);
+    });
+
+    messageSubmitFrame.addEventListener("load", () => {
+      if (!submissionPending) return;
+
+      let responseUrl;
+      try {
+        responseUrl = new URL(messageSubmitFrame.contentWindow.location.href);
+      } catch {
+        return;
       }
+
+      if (
+        responseUrl.origin !== window.location.origin
+        || responseUrl.searchParams.get("message") !== "sent"
+      ) {
+        return;
+      }
+
+      window.clearTimeout(submissionTimeout);
+      submissionPending = false;
+      messageForm.reset();
+      submitButton.disabled = false;
+      messageFormStatus.textContent = "Message sent. Thank you for reaching out!";
+      messageFormStatus.classList.remove("is-error");
     });
   }
 
