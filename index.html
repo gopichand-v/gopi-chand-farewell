@@ -16,8 +16,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="css/style.css?v=20261220-ajax-form">
-    <script src="js/script.js?v=20261221-google-form" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=20261221-themed-message-form">
+    <script src="js/script.js?v=20261221-themed-message-form" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -55,7 +55,6 @@
           <p class="hero-subtitle">A Journey of 5.5 Years</p>
           <p class="hero-description">Countless Experiences. Beautiful Memories.<br class="desktop-break"> Wonderful People.</p>
           <p class="hero-signature">With gratitude, <strong>Gopi Chand Vasireddy</strong></p>
-          <p class="hero-employee-id"><span>Employee ID</span><strong>1897470</strong></p>
           <a class="button button-primary hero-button" href="#journey">
             Explore My Journey <span aria-hidden="true">↓</span>
           </a>
@@ -443,12 +442,6 @@
               <p>A special thanks to all my close friends across the teams for the friendship, support beyond work, endless conversations, and, of course, all the office gossip! These little moments made everyday work life more enjoyable, and I will carry those memories with me wherever I go. I am equally grateful to all my former colleagues who have been part of different phases of this journey. Each of you has contributed to making these years memorable in your own way.</p>
               <p>As I step into a new chapter, I take with me valuable experiences, technical learnings, meaningful relationships, and countless memories. TCS and CSR has played a significant role in shaping the professional I am today, and I will always be grateful for the foundation it has given me.</p>
               <p>To everyone looking forward to a new opportunity, career move, or a transition they have been waiting for, I sincerely hope your aspirations turn into reality very soon. Though our professional paths may lead us in different directions, I hope the connections we have built continue beyond TCS. Please feel free to reach out anytime – I would genuinely love to stay connected!</p>
-              <p>Let's stay connected:</p>
-              <div class="letter-contact">
-                <p>Personal Mobile: <a href="tel:7993588247">7993588247</a></p>
-                <p>Personal Email: <a href="mailto:chandgopi4545@gmail.com">chandgopi4545@gmail.com</a></p>
-                <p>LinkedIn: <a href="https://linkedin.com/in/gopi-chand-vasireddy-74507b189" target="_blank" rel="noopener noreferrer">https://linkedin.com/in/gopi-chand-vasireddy-74507b189</a></p>
-              </div>
               <p>Wishing everyone continued success, happiness, and many more milestones ahead!</p>
               <p>Warm Regards,<br>Gopi Chand Vasireddy</p>
             </div>
@@ -552,16 +545,39 @@
         <div class="leave-message-shell reveal">
           <p class="eyebrow">A note for the road</p>
           <h2 id="leave-message-title">Leave me a message<span class="gold-period">.</span></h2>
-          <p class="leave-message-intro">If you have a message, a wish, or a few words to share, I’d love to read them. Responses are saved in Google Forms, and I’ll receive an email notification when a response arrives.</p>
+          <p class="leave-message-intro">If you have a message, a wish, or a few words to share, I’d love to read them.</p>
+          <form
+            class="message-form"
+            action="https://script.google.com/macros/s/AKfycbw2hj2B7CrWs3Bte8OFl1mtgiJ_j9GUGiKq_jLKaFrFFsSTfd5KEddsTq6Uv3pr45dBfw/exec"
+            method="POST"
+            target="message-submit-frame"
+          >
+            <input type="hidden" name="submissionId" value="">
+            <div class="form-honeypot" aria-hidden="true">
+              <label for="message-website">Leave this field empty</label>
+              <input id="message-website" type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="message-form-field">
+              <label for="message-name">Your name</label>
+              <input id="message-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="message-form-field">
+              <label for="message-body">Your message</label>
+              <textarea id="message-body" name="message" rows="6" maxlength="5000" required></textarea>
+            </div>
+            <p class="message-form-privacy">Your message will be sent to me and saved privately for later. Please don’t include sensitive information.</p>
+            <button class="button button-primary message-form-submit" type="submit">
+              Send your message <span aria-hidden="true">↗</span>
+            </button>
+            <p class="message-form-status" role="status" aria-live="polite"></p>
+          </form>
           <iframe
-            class="message-form-embed"
-            title="Leave a message"
-            src="https://docs.google.com/forms/d/e/1FAIpQLSfpCHN9IM9CRULTgABHDCqJE68hVSEmJ9WFPUmhY3aRdGOQZA/viewform?embedded=true"
-            width="100%"
-            height="760"
-            loading="lazy"
-          >Loading…</iframe>
-          <p class="message-form-fallback">If the embedded form doesn’t load, <a href="https://docs.google.com/forms/d/e/1FAIpQLSfpCHN9IM9CRULTgABHDCqJE68hVSEmJ9WFPUmhY3aRdGOQZA/viewform" target="_blank" rel="noopener noreferrer">open it in a new tab</a>.</p>
+            class="message-submit-frame"
+            id="message-submit-frame"
+            name="message-submit-frame"
+            title="Message submission response"
+            hidden
+          ></iframe>
         </div>
       </section>
     </main>

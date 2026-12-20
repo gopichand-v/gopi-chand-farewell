@@ -6,7 +6,8 @@ A personal farewell website for Gopi Chand Vasireddy. It is an independent, stat
 
 - `index.html` — accessible page structure, supplied farewell message, expanded wishes, names, navigation and closing scene.
 - `css/style.css` — responsive layout, visual theme, typography, animations and reduced-motion styles, including the final shutdown-and-departure sequence and message form.
-- `js/script.js` — mobile menu, scroll reveals, active-section navigation, expandable people acknowledgements and cursor-following character movement.
+- `js/script.js` — mobile menu, scroll reveals, active-section navigation, expandable people acknowledgements, message-form submission handling and cursor-following character movement.
+- `apps-script/Code.gs` — Google Apps Script endpoint that stores messages in a private spreadsheet and emails notifications to the deploying account.
 - `assets/images/campus.svg` — original, self-contained campus-inspired illustration used in the hero and team message backgrounds.
 - `assets/icons/favicon.svg` — simple initial-based favicon placeholder.
 - `assets/icons/boy-with-laptop.svg` — original decorative character that follows the pointer.
@@ -18,7 +19,7 @@ A personal farewell website for Gopi Chand Vasireddy. It is an independent, stat
 2. Open `index.html` in a current desktop or mobile browser. No installation or server is required.
 3. Resize the browser or use its responsive-device mode to check mobile and tablet layouts.
 
-The page and its illustrations are local and use relative paths. The embedded Google Form and optional Google Fonts require an internet connection.
+The page and its illustrations are local and use relative paths. The message form and optional Google Fonts require an internet connection.
 
 The final office scene is an original, silent SVG/CSS animation that begins when the closing screen enters view and repeats automatically: the laptop closes, the character collects the ID and laptop, and walks toward the exit before the scene resets. With reduced motion enabled, it displays a static departure pose instead.
 
@@ -30,11 +31,20 @@ The included campus scene is a custom illustration, not a photograph of the TCS 
 
 ### Update the farewell message
 
-The supplied farewell message is included in full in the “My final words” section of `index.html`. Keep its paragraphs as separate `<p>` elements when editing so the reading layout stays clear. The message includes the mobile number and email address supplied by the author; review those details before publishing if you do not want them public. The site has no personal photo gallery.
+The supplied farewell message is included in full in the “My final words” section of `index.html`. Keep its paragraphs as separate `<p>` elements when editing so the reading layout stays clear. The public page intentionally omits personal contact details and the employee ID. The site has no personal photo gallery.
 
 ### Message form and email delivery
 
-The final “Leave me a message” section embeds a Google Form. Responses are saved in the form owner’s Google account, and email notifications for new responses are enabled. The form accepts anyone with its link, asks for a name and message, and displays a confirmation with an option to submit another response. Do not use the form to collect sensitive information.
+The final “Leave me a message” section is styled to match the site. It submits to the Google Apps Script web app in `apps-script/Code.gs`; accepted messages are saved to a private Google spreadsheet and emailed to the account that deployed the web app. The public page does not contain the recipient's email address. Do not use the form to collect sensitive information.
+
+To configure or redeploy the endpoint:
+
+1. Create a Google Apps Script project and replace its starter `Code.gs` with `apps-script/Code.gs`.
+2. Select `setupResponseSheet` in the Apps Script editor and run it once. Authorize the requested spreadsheet access. The response spreadsheet is created in the deploying account's Drive and its ID is stored in script properties.
+3. Run `authorizeEmailNotifications` once to authorize email notifications without sending a test email.
+4. Deploy as a **Web app**, executing as your account and allowing access to **Anyone**.
+5. Copy the deployment URL and replace the placeholder `action` in the form in `index.html` with that URL.
+6. Test using a message you are comfortable receiving, then publish the updated site. The form confirms when a message is saved; if email delivery fails, the page says so while preserving the saved response.
 
 ### Other edits
 
