@@ -34,7 +34,7 @@ The supplied farewell message is included in full in the “My final words” se
 
 ### Message form and email delivery
 
-The final “Leave me a message” form uses FormSubmit’s AJAX endpoint and configured recipient token in `index.html`. Submissions keep visitors on the page; the form clears only after the service confirms success, and shows an error while retaining their text if the submission fails. FormSubmit processes each submission; do not use the form to collect sensitive information. Confirm the activation email sent by FormSubmit to the recipient address before expecting message delivery.
+The final “Leave me a message” form uses FormSubmit’s AJAX endpoint and configured recipient token in `index.html`. Submissions keep visitors on the page; the form clears only after the service confirms success, and shows an error while retaining their text if the submission fails or times out after 12 seconds. FormSubmit processes each submission; do not use the form to collect sensitive information. Confirm the activation email sent by FormSubmit to the recipient address before expecting message delivery.
 
 ### Other edits
 
