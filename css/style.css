@@ -600,20 +600,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 .leave-message-shell > .eyebrow, .leave-message-shell > h2 { text-align: center; }
 .leave-message-shell > h2 { margin: 0 0 17px; font-family: var(--serif); font-size: clamp(36px, 5vw, 54px); font-weight: 400; letter-spacing: -.035em; line-height: 1.2; }
 .leave-message-intro { max-width: 580px; margin: 0 auto 32px; color: var(--muted); font-size: 13px; line-height: 1.9; text-align: center; }
-.message-form { padding: clamp(23px, 4vw, 38px); border: 1px solid rgba(215,182,120,.24); background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); box-shadow: 0 25px 65px rgba(0,0,0,.14); }
-.message-form-field { display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; }
-.message-form-field label { color: #e2e4dd; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
-.message-form-field input, .message-form-field textarea { width: 100%; padding: 13px 15px; border: 1px solid rgba(224,232,224,.2); border-radius: 0; background: rgba(3,14,20,.55); color: var(--white); font: 14px/1.6 var(--sans); }
-.message-form-field input { min-height: 48px; }
-.message-form-field textarea { min-height: 155px; resize: vertical; }
-.message-form-field input:focus-visible, .message-form-field textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.message-form-privacy { margin: 0 0 19px; color: rgba(207,218,214,.66); font-size: 10px; line-height: 1.8; }
-.form-honeypot { display: none; }
-.message-form-submit { min-width: 190px; cursor: pointer; }
-.message-form-submit:disabled { cursor: wait; opacity: .68; transform: none; }
-.message-form-status { margin: 0; color: var(--teal); font-size: 12px; line-height: 1.7; }
-.message-form-status:not(:empty) { margin-top: 18px; }
-.message-form-status.is-error { color: #e6aaa0; }
+.message-form-embed { display: block; width: 100%; min-height: 760px; border: 0; background: #fff; }
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
