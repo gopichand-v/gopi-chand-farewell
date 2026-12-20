@@ -6,33 +6,6 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cursorCompanion = document.querySelector(".cursor-companion");
   const closingScene = document.querySelector(".closing-scene");
-  const messageForm = document.querySelector(".message-form");
-  const messageFormStatus = document.querySelector(".message-form-status");
-
-  if (messageForm && messageFormStatus) {
-    const submitButton = messageForm.querySelector(".message-form-submit");
-    const submittedUrl = new URL(window.location.href);
-
-    if (submittedUrl.searchParams.get("message") === "sent") {
-      messageFormStatus.textContent = "Message sent. Thank you for reaching out!";
-      submittedUrl.searchParams.delete("message");
-      window.history.replaceState(null, "", submittedUrl);
-    }
-
-    messageForm.addEventListener("submit", () => {
-      submitButton.disabled = true;
-      messageFormStatus.textContent = "Sending your message…";
-      messageFormStatus.classList.remove("is-error");
-    });
-
-    window.addEventListener("pageshow", () => {
-      submitButton.disabled = false;
-      if (messageFormStatus.textContent === "Sending your message…") {
-        messageFormStatus.textContent = "The submission didn’t return a confirmation. Please check your inbox before retrying.";
-        messageFormStatus.classList.add("is-error");
-      }
-    });
-  }
 
   const closeMenu = () => {
     if (!menuToggle || !navigation) return;
