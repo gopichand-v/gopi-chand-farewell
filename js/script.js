@@ -6,6 +6,11 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cursorCompanion = document.querySelector(".cursor-companion");
   const closingScene = document.querySelector(".closing-scene");
+  const messageFormStatus = document.querySelector(".message-form-status");
+
+  if (messageFormStatus && new URLSearchParams(window.location.search).get("message") === "sent") {
+    messageFormStatus.textContent = "Thank you for your message. It has been sent.";
+  }
 
   const closeMenu = () => {
     if (!menuToggle || !navigation) return;
