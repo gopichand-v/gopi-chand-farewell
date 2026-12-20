@@ -5,8 +5,8 @@ A personal farewell website for Gopi Chand Vasireddy. It is an independent, stat
 ## Project files
 
 - `index.html` — accessible page structure, supplied farewell message, expanded wishes, names, navigation and closing scene.
-- `css/style.css` — responsive layout, visual theme, typography, animations and reduced-motion styles, including the final shutdown-and-departure sequence.
-- `js/script.js` — mobile menu, scroll reveals, active-section navigation, expandable people acknowledgements and cursor-following character movement.
+- `css/style.css` — responsive layout, visual theme, typography, animations and reduced-motion styles, including the final shutdown-and-departure sequence and message form.
+- `js/script.js` — mobile menu, scroll reveals, active-section navigation, expandable people acknowledgements, cursor-following character movement and form submission confirmation.
 - `assets/images/campus.svg` — original, self-contained campus-inspired illustration used in the hero and team message backgrounds.
 - `assets/icons/favicon.svg` — simple initial-based favicon placeholder.
 - `assets/icons/boy-with-laptop.svg` — original decorative character that follows the pointer.
@@ -31,6 +31,10 @@ The included campus scene is a custom illustration, not a photograph of the TCS 
 ### Update the farewell message
 
 The supplied farewell message is included in full in the “My final words” section of `index.html`. Keep its paragraphs as separate `<p>` elements when editing so the reading layout stays clear. The message includes the mobile number and email address supplied by the author; review those details before publishing if you do not want them public. The site has no personal photo gallery.
+
+### Message form and email delivery
+
+The final “Leave me a message” form uses FormSubmit to email visitor names and messages to the address in the form action in `index.html`. FormSubmit processes each submission; do not use the form to collect sensitive information. Confirm the activation email sent by FormSubmit to the recipient address before expecting message delivery. If you change the site URL, also update the form’s `_next` destination.
 
 ### Other edits
 
