@@ -601,6 +601,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 .leave-message-shell > h2 { margin: 0 0 17px; font-family: var(--serif); font-size: clamp(36px, 5vw, 54px); font-weight: 400; letter-spacing: -.035em; line-height: 1.2; }
 .leave-message-intro { max-width: 580px; margin: 0 auto 32px; color: var(--muted); font-size: 13px; line-height: 1.9; text-align: center; }
 .message-form-embed { display: block; width: 100%; min-height: 760px; border: 0; background: #fff; }
+.message-form-fallback { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; text-align: center; }
+.message-form-fallback a { color: var(--teal); text-underline-offset: 3px; }
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
