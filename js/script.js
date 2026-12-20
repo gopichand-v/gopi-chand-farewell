@@ -6,6 +6,77 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cursorCompanion = document.querySelector(".cursor-companion");
   const closingScene = document.querySelector(".closing-scene");
+  const messageForm = document.querySelector(".message-form");
+  const messageSubmitFrame = document.querySelector("#message-submit-frame");
+  const messageFormStatus = document.querySelector(".message-form-status");
+
+  if (messageForm && messageSubmitFrame && messageFormStatus) {
+    const submitButton = messageForm.querySelector(".message-form-submit");
+    const submissionIdInput = messageForm.querySelector('input[name="submissionId"]');
+    let activeSubmissionId = "";
+    let submissionPending = false;
+    let submissionTimeout;
+
+    const createSubmissionId = () => {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    };
+
+    submissionIdInput.value = createSubmissionId();
+
+    messageForm.addEventListener("submit", (event) => {
+      if (submissionPending) {
+        event.preventDefault();
+        return;
+      }
+
+      activeSubmissionId = createSubmissionId();
+      submissionIdInput.value = activeSubmissionId;
+      submissionPending = true;
+      window.clearTimeout(submissionTimeout);
+      submitButton.disabled = true;
+      messageFormStatus.textContent = "Sending your message…";
+      messageFormStatus.classList.remove("is-error");
+
+      submissionTimeout = window.setTimeout(() => {
+        if (!submissionPending) return;
+        submissionPending = false;
+        submitButton.disabled = false;
+        messageFormStatus.textContent = "No confirmation came back. Check your inbox before retrying; your message is still here.";
+        messageFormStatus.classList.add("is-error");
+      }, 20000);
+    });
+
+    window.addEventListener("message", (event) => {
+      if (event.source !== messageSubmitFrame.contentWindow || !submissionPending) return;
+
+      const result = event.data;
+      if (
+        !result
+        || result.source !== "tcs-farewell-message"
+        || result.submissionId !== activeSubmissionId
+      ) {
+        return;
+      }
+
+      window.clearTimeout(submissionTimeout);
+      submissionPending = false;
+      submitButton.disabled = false;
+      submissionIdInput.value = createSubmissionId();
+
+      if (result.ok === true) {
+        messageForm.reset();
+        submissionIdInput.value = createSubmissionId();
+        messageFormStatus.textContent = result.message || "Message sent. Thank you for reaching out!";
+        messageFormStatus.classList.toggle("is-error", result.notificationSent === false);
+      } else {
+        messageFormStatus.textContent = result.message || "Your message couldn’t be sent. It’s still here—please try again shortly.";
+        messageFormStatus.classList.add("is-error");
+      }
+    });
+  }
 
   const closeMenu = () => {
     if (!menuToggle || !navigation) return;
