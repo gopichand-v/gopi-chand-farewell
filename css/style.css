@@ -198,8 +198,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
   font-size: clamp(17px, 2.2vw, 23px);
   line-height: 1.6;
 }
-.hero-signature { margin: 22px 0 29px; color: rgba(245,244,239,.68); font-size: 12px; }
+.hero-signature { margin: 22px 0 8px; color: rgba(245,244,239,.68); font-size: 12px; }
 .hero-signature strong { color: var(--white); font-weight: 500; }
+.hero-employee-id { display: flex; width: fit-content; align-items: center; gap: 12px; margin: 0 0 29px; padding: 6px 11px; border-left: 1px solid rgba(215,182,120,.65); background: rgba(255,255,255,.035); color: var(--muted); font-size: 9px; letter-spacing: .12em; }
+.hero-employee-id span { text-transform: uppercase; }
+.hero-employee-id strong { color: #e6d5b5; font-size: 10px; font-weight: 600; letter-spacing: .16em; }
 .button {
   display: inline-flex;
   min-height: 48px;
