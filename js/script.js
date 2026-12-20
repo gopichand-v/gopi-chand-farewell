@@ -8,51 +8,29 @@
   const closingScene = document.querySelector(".closing-scene");
   const messageForm = document.querySelector(".message-form");
   const messageFormStatus = document.querySelector(".message-form-status");
-  const messageSubmitFrame = document.querySelector("#message-submit-frame");
 
-  if (messageForm && messageFormStatus && messageSubmitFrame) {
+  if (messageForm && messageFormStatus) {
     const submitButton = messageForm.querySelector(".message-form-submit");
-    let submissionPending = false;
-    let submissionTimeout;
+    const submittedUrl = new URL(window.location.href);
+
+    if (submittedUrl.searchParams.get("message") === "sent") {
+      messageFormStatus.textContent = "Message sent. Thank you for reaching out!";
+      submittedUrl.searchParams.delete("message");
+      window.history.replaceState(null, "", submittedUrl);
+    }
 
     messageForm.addEventListener("submit", () => {
-      submissionPending = true;
-      window.clearTimeout(submissionTimeout);
       submitButton.disabled = true;
       messageFormStatus.textContent = "Sending your message…";
       messageFormStatus.classList.remove("is-error");
-      submissionTimeout = window.setTimeout(() => {
-        if (!submissionPending) return;
-        submissionPending = false;
-        submitButton.disabled = false;
-        messageFormStatus.textContent = "No confirmation came back. Check your inbox before retrying; your message is still here.";
-        messageFormStatus.classList.add("is-error");
-      }, 15000);
     });
 
-    messageSubmitFrame.addEventListener("load", () => {
-      if (!submissionPending) return;
-
-      let responseUrl;
-      try {
-        responseUrl = new URL(messageSubmitFrame.contentWindow.location.href);
-      } catch {
-        return;
-      }
-
-      if (
-        responseUrl.origin !== window.location.origin
-        || responseUrl.searchParams.get("message") !== "sent"
-      ) {
-        return;
-      }
-
-      window.clearTimeout(submissionTimeout);
-      submissionPending = false;
-      messageForm.reset();
+    window.addEventListener("pageshow", () => {
       submitButton.disabled = false;
-      messageFormStatus.textContent = "Message sent. Thank you for reaching out!";
-      messageFormStatus.classList.remove("is-error");
+      if (messageFormStatus.textContent === "Sending your message…") {
+        messageFormStatus.textContent = "The submission didn’t return a confirmation. Please check your inbox before retrying.";
+        messageFormStatus.classList.add("is-error");
+      }
     });
   }
 
