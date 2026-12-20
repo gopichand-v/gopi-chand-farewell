@@ -6,7 +6,7 @@ A personal farewell website for Gopi Chand Vasireddy. It is an independent, stat
 
 - `index.html` — accessible page structure, supplied farewell message, expanded wishes, names, navigation and closing scene.
 - `css/style.css` — responsive layout, visual theme, typography, animations and reduced-motion styles, including the final shutdown-and-departure sequence and message form.
-- `js/script.js` — mobile menu, scroll reveals, active-section navigation, expandable people acknowledgements, cursor-following character movement and in-page message submission confirmation.
+- `js/script.js` — mobile menu, scroll reveals, active-section navigation, expandable people acknowledgements and cursor-following character movement.
 - `assets/images/campus.svg` — original, self-contained campus-inspired illustration used in the hero and team message backgrounds.
 - `assets/icons/favicon.svg` — simple initial-based favicon placeholder.
 - `assets/icons/boy-with-laptop.svg` — original decorative character that follows the pointer.
@@ -18,7 +18,7 @@ A personal farewell website for Gopi Chand Vasireddy. It is an independent, stat
 2. Open `index.html` in a current desktop or mobile browser. No installation or server is required.
 3. Resize the browser or use its responsive-device mode to check mobile and tablet layouts.
 
-The site is self-contained and uses relative paths, so the page and its illustrations work offline. Google Fonts are an optional enhancement; if they are unavailable, system serif and sans-serif fonts are used.
+The page and its illustrations are local and use relative paths. The embedded Google Form and optional Google Fonts require an internet connection.
 
 The final office scene is an original, silent SVG/CSS animation that begins when the closing screen enters view and repeats automatically: the laptop closes, the character collects the ID and laptop, and walks toward the exit before the scene resets. With reduced motion enabled, it displays a static departure pose instead.
 
@@ -34,7 +34,7 @@ The supplied farewell message is included in full in the “My final words” se
 
 ### Message form and email delivery
 
-The final “Leave me a message” form uses FormSubmit’s configured recipient token in `index.html`. It submits as a regular HTML form and returns to the same page with a confirmation message after FormSubmit redirects. FormSubmit processes each submission; do not use the form to collect sensitive information. Confirm the activation email sent by FormSubmit to the recipient address before expecting message delivery.
+The final “Leave me a message” section embeds a Google Form. Responses are saved in the form owner’s Google account, and email notifications for new responses are enabled. The form accepts anyone with its link, asks for a name and message, and displays a confirmation with an option to submit another response. Do not use the form to collect sensitive information.
 
 ### Other edits
 

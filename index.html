@@ -17,7 +17,7 @@
       rel="stylesheet"
     >
     <link rel="stylesheet" href="css/style.css?v=20261220-ajax-form">
-    <script src="js/script.js?v=20261221-page-redirect" defer></script>
+    <script src="js/script.js?v=20261221-google-form" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -552,33 +552,15 @@
         <div class="leave-message-shell reveal">
           <p class="eyebrow">A note for the road</p>
           <h2 id="leave-message-title">Leave me a message<span class="gold-period">.</span></h2>
-          <p class="leave-message-intro">If you have a message, a wish, or a few words to share, I’d love to read them. Leave your name and note below and they’ll be sent to my personal inbox.</p>
-          <form
-            class="message-form"
-            action="https://formsubmit.co/6ad8e2d57bb8604d98bf95057cabe24a"
-            method="POST"
-          >
-            <input type="hidden" name="_subject" value="A message from your farewell website">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://gopichand-v.github.io/gopi-chand-farewell/?message=sent#leave-message">
-            <div class="form-honeypot" aria-hidden="true">
-              <label for="message-website">Leave this field empty</label>
-              <input id="message-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
-            </div>
-            <div class="message-form-field">
-              <label for="message-name">Your name</label>
-              <input id="message-name" name="name" type="text" autocomplete="name" required>
-            </div>
-            <div class="message-form-field">
-              <label for="message-body">Your message</label>
-              <textarea id="message-body" name="message" rows="6" required></textarea>
-            </div>
-            <p class="message-form-privacy">Messages are delivered through FormSubmit, an external form service. Please don’t include sensitive personal information.</p>
-            <button class="button button-primary message-form-submit" type="submit">
-              Send your message <span aria-hidden="true">↗</span>
-            </button>
-            <p class="message-form-status" role="status" aria-live="polite"></p>
-          </form>
+          <p class="leave-message-intro">If you have a message, a wish, or a few words to share, I’d love to read them. Responses are saved in Google Forms, and I’ll receive an email notification when a response arrives.</p>
+          <iframe
+            class="message-form-embed"
+            title="Leave a message"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSfpCHN9IM9CRULTgABHDCqJE68hVSEmJ9WFPUmhY3aRdGOQZA/viewform?embedded=true"
+            width="100%"
+            height="760"
+            loading="lazy"
+          >Loading…</iframe>
         </div>
       </section>
     </main>
