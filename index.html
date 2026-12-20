@@ -16,8 +16,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="css/style.css?v=20261220-form-refresh">
-    <script src="js/script.js?v=20261220-form-refresh" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=20261220-ajax-form">
+    <script src="js/script.js?v=20261220-ajax-form" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -556,11 +556,11 @@
           <form
             class="message-form"
             action="https://formsubmit.co/chandgopi4545@gmail.com"
+            data-ajax-action="https://formsubmit.co/ajax/chandgopi4545@gmail.com"
             method="POST"
           >
             <input type="hidden" name="_subject" value="A message from your farewell website">
             <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://gopichand-v.github.io/gopi-chand-farewell/?message=sent#leave-message">
             <div class="form-honeypot" aria-hidden="true">
               <label for="message-website">Leave this field empty</label>
               <input id="message-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
@@ -577,7 +577,7 @@
             <button class="button button-primary message-form-submit" type="submit">
               Send your message <span aria-hidden="true">↗</span>
             </button>
-            <p class="message-form-status" aria-live="polite"></p>
+            <p class="message-form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </section>
