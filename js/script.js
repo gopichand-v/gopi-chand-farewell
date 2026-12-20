@@ -16,6 +16,8 @@
       event.preventDefault();
       if (!messageForm.reportValidity()) return;
 
+      const controller = new AbortController();
+      const requestTimeout = window.setTimeout(() => controller.abort(), 12000);
       submitButton.disabled = true;
       messageFormStatus.textContent = "Sending your message…";
       messageFormStatus.classList.remove("is-error");
@@ -23,6 +25,7 @@
       try {
         const response = await fetch(messageForm.dataset.ajaxAction, {
           method: "POST",
+          signal: controller.signal,
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json"
@@ -39,9 +42,12 @@
         messageFormStatus.textContent = "Message sent. Thank you for reaching out!";
       } catch (error) {
         console.error("Farewell message submission failed:", error);
-        messageFormStatus.textContent = "Your message couldn’t be sent right now. It’s still here—please try again shortly.";
+        messageFormStatus.textContent = controller.signal.aborted
+          ? "The message service didn’t respond in time. Your message is still here—please try again later."
+          : "Your message couldn’t be sent right now. It’s still here—please try again shortly.";
         messageFormStatus.classList.add("is-error");
       } finally {
+        window.clearTimeout(requestTimeout);
         submitButton.disabled = false;
       }
     });
