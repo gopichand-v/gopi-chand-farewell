@@ -6,7 +6,7 @@ A personal farewell website for Gopi Chand Vasireddy. It is an independent, stat
 
 - `index.html` — accessible page structure, supplied farewell message, expanded wishes, names, navigation and closing scene.
 - `css/style.css` — responsive layout, visual theme, typography, animations and reduced-motion styles, including the final shutdown-and-departure sequence and message form.
-- `js/script.js` — mobile menu, scroll reveals, active-section navigation, expandable people acknowledgements, cursor-following character movement and in-page AJAX message submission.
+- `js/script.js` — mobile menu, scroll reveals, active-section navigation, expandable people acknowledgements, cursor-following character movement and in-page message submission confirmation.
 - `assets/images/campus.svg` — original, self-contained campus-inspired illustration used in the hero and team message backgrounds.
 - `assets/icons/favicon.svg` — simple initial-based favicon placeholder.
 - `assets/icons/boy-with-laptop.svg` — original decorative character that follows the pointer.
@@ -34,7 +34,7 @@ The supplied farewell message is included in full in the “My final words” se
 
 ### Message form and email delivery
 
-The final “Leave me a message” form uses FormSubmit’s AJAX endpoint and configured recipient token in `index.html`. Submissions keep visitors on the page; the form clears only after the service confirms success, and shows an error while retaining their text if the submission fails or times out after 12 seconds. FormSubmit processes each submission; do not use the form to collect sensitive information. Confirm the activation email sent by FormSubmit to the recipient address before expecting message delivery.
+The final “Leave me a message” form uses FormSubmit’s configured recipient token in `index.html`. It submits through a regular HTML form targeted at a hidden frame to avoid cross-origin AJAX issues, then clears only after FormSubmit redirects back with confirmation. If no confirmation arrives within 15 seconds, it retains the visitor’s text and asks them to check their inbox before retrying. FormSubmit processes each submission; do not use the form to collect sensitive information. Confirm the activation email sent by FormSubmit to the recipient address before expecting message delivery.
 
 ### Other edits
 

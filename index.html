@@ -17,7 +17,7 @@
       rel="stylesheet"
     >
     <link rel="stylesheet" href="css/style.css?v=20261220-ajax-form">
-    <script src="js/script.js?v=20261220-form-timeout" defer></script>
+    <script src="js/script.js?v=20261220-native-form" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -556,11 +556,12 @@
           <form
             class="message-form"
             action="https://formsubmit.co/6ad8e2d57bb8604d98bf95057cabe24a"
-            data-ajax-action="https://formsubmit.co/ajax/6ad8e2d57bb8604d98bf95057cabe24a"
             method="POST"
+            target="message-submit-frame"
           >
             <input type="hidden" name="_subject" value="A message from your farewell website">
             <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://gopichand-v.github.io/gopi-chand-farewell/?message=sent#leave-message">
             <div class="form-honeypot" aria-hidden="true">
               <label for="message-website">Leave this field empty</label>
               <input id="message-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
@@ -579,6 +580,13 @@
             </button>
             <p class="message-form-status" role="status" aria-live="polite"></p>
           </form>
+          <iframe
+            class="message-submit-frame"
+            id="message-submit-frame"
+            name="message-submit-frame"
+            title="Message submission response"
+            hidden
+          ></iframe>
         </div>
       </section>
     </main>
